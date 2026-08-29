@@ -17,6 +17,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/")
+def root():
+    return {
+        "status": "healthy",
+        "service": "SkillGraph CognoDB Backend API",
+        "docs": "/docs",
+        "health": "/api/health"
+    }
+
 @app.on_event("startup")
 def startup_event():
     verify_connection()
